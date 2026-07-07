@@ -1,0 +1,16 @@
+type Appointment {
+    id: ID!
+    doctorId: ID!
+    patientName: String!
+    date: String!
+    status: String!
+}
+
+type Doctor @key(fields: "id") {
+    id: ID!
+    appointments: [Appointment]
+}
+
+type Query {
+    allAppointments: [Appointment]
+}
